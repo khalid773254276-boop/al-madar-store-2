@@ -16,7 +16,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Setup Java 17 (JDK)
         uses: actions/setup-java@v4
@@ -29,16 +28,16 @@ jobs:
 
       - name: Install dependencies & Capacitor Android
         run: |
-          npm ci
-          npm install --no-save @capacitor/cli @capacitor/android
+          npm install --legacy-peer-deps
+          npm install --no-save --legacy-peer-deps @capacitor/cli @capacitor/android
 
-      - name: Generate brand icons & build offline-first bundle (out/)
+      - name: Generate brand icons & build Vite dist/ bundle
         run: |
           npx tsx scripts/generate-brand-icons.ts
           npm run build
-          test -f out/index.html
+          test -f dist/index.html
 
-      - name: Sync bundled webDir (out/) into Capacitor Android project
+      - name: Initialize & sync Capacitor Android project
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
@@ -70,16 +69,15 @@ jobs:
           </adaptive-icon>
           EOF
 
-      - name: Compile standalone al-madar.apk via Gradle
-        working-directory: android
+      - name: Compile Android Debug APK via Gradle
         run: |
+          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk ../al-madar.apk
 
       - name: Upload AL-MADAR Standalone APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: al-madar-apk
-          path: al-madar.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30

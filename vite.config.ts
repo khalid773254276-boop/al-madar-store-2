@@ -73,20 +73,15 @@ export default defineConfig(() => {
         },
       }),
       {
-        name: 'export-static-bundle-for-capacitor',
+        name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) return;
           const distDir = path.resolve(__dirname, 'dist');
-          const outDir = path.resolve(__dirname, 'out');
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
-          }
-          if (fs.existsSync(distDir)) {
-            fs.rmSync(outDir, { recursive: true, force: true });
-            fs.cpSync(distDir, outDir, { recursive: true, force: true });
           }
         },
       },

@@ -22,7 +22,7 @@ export interface AlMadarCapacitorConfig {
 const config: AlMadarCapacitorConfig = {
   appId: 'com.almadar.luxury',
   appName: 'AL-MADAR | المدار',
-  webDir: 'out',
+  webDir: 'dist',
   server: {
     androidScheme: 'https',
     cleartext: false,
