@@ -45,6 +45,12 @@ jobs:
           npx cap sync android
           test -f android/app/src/main/assets/public/index.html
 
+      - name: Set Android compileSdk to 36 for Capacitor 8 Plugins
+        run: |
+          sed -i 's/compileSdkVersion = 35/compileSdkVersion = 36/g' android/variables.gradle
+          sed -i 's/targetSdkVersion = 35/targetSdkVersion = 36/g' android/variables.gradle
+          echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
+
       - name: Pin Compatible AndroidX Versions for AGP 8.7.2
         run: |
           cat << 'EOF' >> android/app/build.gradle
