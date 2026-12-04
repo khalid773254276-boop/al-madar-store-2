@@ -1,0 +1,6 @@
+{
+  "name": "AL-MADAR | المدار",
+  "description": "The Art of Refined Living — International Luxury E-Commerce Flagship powered by Shopify Storefront, Madar Intelligence, PWA, and Android Capacitor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

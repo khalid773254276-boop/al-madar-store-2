@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" fill="none" role="img" aria-label="AL-MADAR | المدار">
+  <g stroke="#191919" stroke-width="1.5">
+    <circle cx="40" cy="40" r="26" stroke-opacity="0.28"/>
+    <ellipse cx="40" cy="40" rx="32" ry="13" transform="rotate(-24 40 40)" stroke="#B7A48A" stroke-width="1.6"/>
+    <path d="M27 50V30L40 43L53 30V50" stroke="#191919" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"/>
+    <circle cx="66" cy="27" r="2.2" fill="#B7A48A" stroke="none"/>
+  </g>
+  <text x="90" y="38" fill="#191919" font-family="Inter, sans-serif" font-size="20" font-weight="500" letter-spacing="0.28em">AL-MADAR</text>
+  <text x="90" y="60" fill="#77736D" font-family="IBM Plex Sans Arabic, sans-serif" font-size="16" font-weight="400" letter-spacing="0.04em">المدار</text>
+</svg>

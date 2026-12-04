@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #191919;
+  --color-alabaster: #F4F0E8;
+  --color-champagne: #B7A48A;
+  --color-sand: #E5DED2;
+  --color-pure: #FFFFFF;
+  --color-muted: #77736D;
+  --color-hairline: #E8E4DE;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F4F0E8;
+    color: #191919;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic);
+    line-height: 1.65;
+  }
+
+  html[dir="rtl"] .font-serif {
+    font-family: var(--font-arabic);
+    font-weight: 500;
+  }
+
+  html[dir="ltr"] body {
+    font-family: var(--font-sans);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Editorial skeleton shimmer in Warm Sand */
+@keyframes almadar-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-sand {
+  background: linear-gradient(90deg, #E5DED2 25%, #F4F0E8 50%, #E5DED2 75%);
+  background-size: 200% 100%;
+  animation: almadar-shimmer 1.6s infinite linear;
+}
+
+/* Subtle scrollbar polish */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F0E8;
+}
+::-webkit-scrollbar-thumb {
+  background: #B7A48A;
+}
+
+/* Safe area padding for iOS & Android Capacitor */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}

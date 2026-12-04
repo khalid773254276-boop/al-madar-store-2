@@ -1,0 +1,85 @@
+name: Build AL-MADAR Standalone Android APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Java 17 (JDK)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies & Capacitor Android
+        run: |
+          npm ci
+          npm install --no-save @capacitor/cli @capacitor/android
+
+      - name: Generate brand icons & build offline-first bundle (out/)
+        run: |
+          npx tsx scripts/generate-brand-icons.ts
+          npm run build
+          test -f out/index.html
+
+      - name: Sync bundled webDir (out/) into Capacitor Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          test -f android/app/src/main/assets/public/index.html
+
+      - name: Apply AL-MADAR Adaptive Icons (#191919 / #B7A48A) & Splash Screen
+        run: |
+          mkdir -p android/app/src/main/res/mipmap-xxxhdpi \
+                   android/app/src/main/res/mipmap-anydpi-v26 \
+                   android/app/src/main/res/drawable \
+                   android/app/src/main/res/values
+          cp android-resources/ic_launcher_foreground.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+          cp android-resources/ic_launcher_background.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png
+          cp android-resources/splash.png android/app/src/main/res/drawable/splash.png
+          cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#191919</color>
+              <color name="ic_launcher_accent">#B7A48A</color>
+          </resources>
+          EOF
+          cat << 'EOF' > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          EOF
+
+      - name: Compile standalone al-madar.apk via Gradle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../al-madar.apk
+
+      - name: Upload AL-MADAR Standalone APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: al-madar-apk
+          path: al-madar.apk
+          retention-days: 30

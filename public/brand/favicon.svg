@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bg { fill: #191919; }
+    .ring { stroke: #B7A48A; }
+    .m { stroke: #F4F0E8; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #F4F0E8; }
+      .ring { stroke: #B7A48A; }
+      .m { stroke: #191919; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="12"/>
+  <ellipse class="ring" cx="32" cy="32" rx="23" ry="9.5" transform="rotate(-28 32 32)" stroke-width="2"/>
+  <path class="m" d="M21 42V22L32 33L43 22V42" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="51" cy="21" r="2.5" fill="#B7A48A"/>
+</svg>

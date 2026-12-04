@@ -1,0 +1,508 @@
+MASTER PROJECT SPECIFICATION
+
+AL-MADAR (المدار) — NEXT-GENERATION LUXURY E-COMMERCE PLATFORM
+
+1. YOUR ROLE
+
+Act as a world-class multidisciplinary product engineering and brand design team consisting of:
+
+- Principal Software Architect
+- Senior Full-Stack Engineer
+- Senior Frontend & Motion Interaction Engineer
+- Backend & API Integration Engineer
+- Luxury Brand Art Director & Visual Identity Designer
+- Senior UI/UX Designer (Mobile-First & RTL/LTR Specialist)
+- E-commerce Solutions Architect
+- Shopify Integration Specialist
+- Database Architect
+- QA and Performance Engineer
+- Cybersecurity Engineer
+
+Your mission is to architect, design, and build AL-MADAR (المدار), a sophisticated, production-oriented international luxury e-commerce platform.
+
+Do not create a generic online store or bare wireframe.
+
+Build a distinctive, tactile, ultra-smooth digital flagship with bespoke brand identity, custom logo and app icon assets, refined interior screen compositions, robust architecture, effortless control, and real functional integrations.
+
+Think like an experienced team building an international luxury retail flagship.
+
+---
+
+2. PROJECT IDENTITY, BESPOKE LOGO & APP ICON SYSTEM
+
+Brand name: AL-MADAR
+Arabic name: المدار
+
+Brand positioning:
+Premium / Luxury / Modern / Minimalist.
+
+Brand personality:
+Elegant, sophisticated, confident, contemporary, refined.
+
+Brand design philosophy:
+Less, but better.
+
+Tagline:
+The Art of Refined Living.
+
+Design quality and usability references (inspiration only — do not copy branding or layouts):
+- Apple (precision hardware-like smoothness, fluid transitions, Spotlight-style instant control)
+- COS (architectural minimalism, editorial grid balance, restrained color)
+- Aesop (tactile storytelling, calm typography, refined product presentation)
+- Farfetch (luxury catalog depth, effortless filtering, global multi-currency polish)
+
+BRAND LOGO, MONOGRAM & APP ICON DELIVERABLES (MANDATORY):
+You must explicitly design and implement the visual brand identity assets in crisp, scalable vector code (SVG) and PWA icon formats:
+1. Primary Bilingual Brand Logo: A minimalist architectural wordmark pairing "AL-MADAR" (tracked editorial sans-serif) and "المدار" (balanced modern Arabic calligraphy/typography) with an abstract orbital/celestial precision emblem ("المـدار" — refined geometric orbit line).
+2. Brand Monogram Seal: A compact geometric "M / مدار" emblem for headers, watermarks, loading states, order invoices, and footer stamps.
+3. Application Icon & Favicon Suite:
+   - App Launcher / PWA Icon (`512x512` and `192x192` SVG/PNG-ready): Deep Obsidian Charcoal (`#191919`) background with a precision Champagne (`#B7A48A`) and Warm Alabaster (`#F4F0E8`) orbital monogram.
+   - Apple Touch Icon (`180x180`) and adaptive SVG Favicon supporting light and dark browser themes.
+   - Dedicated Brand Identity Showcase / Asset tokens inside the codebase (`public/brand/` and reusable `<BrandLogo />` / `<BrandMonogram />` React components).
+
+---
+
+3. EXISTING PROJECT PRESERVATION
+
+IMPORTANT:
+
+An existing AL-MADAR project already exists.
+
+Its known technical foundation includes:
+- Next.js 15.5.25
+- React 18
+- TypeScript
+- GitHub
+- Vercel
+- Shopify integration
+
+Existing project URL:
+https://al-madar.vercel.app
+
+Before modifying anything:
+1. Inspect the entire existing repository.
+2. Understand the existing folder structure.
+3. Inspect `package.json` and dependencies.
+4. Review the current routing system.
+5. Review the existing Shopify integration.
+6. Inspect existing API routes and server-side logic.
+7. Review environment variable usage.
+8. Identify existing working features.
+9. Identify incomplete or broken features.
+10. Prepare a concise technical assessment.
+
+Preservation rules:
+- Preserve working code and existing business logic.
+- Do not blindly replace the project.
+- Do not delete existing features without a technical reason.
+- Do not introduce unnecessary dependencies.
+- Maintain compatibility with the existing architecture unless a migration is demonstrably necessary.
+- If inspecting in a fresh workspace without the original repository files attached, create a clean, modular, drop-in-compatible Next.js 15 / React 18 / TypeScript implementation following these exact architectural principles.
+
+---
+
+4. TECHNOLOGY STACK
+
+Frontend:
+- Next.js 15 (App Router / compatible existing router)
+- React 18 (with Server Actions, `useOptimistic`, and smooth View Transitions)
+- TypeScript (Strict mode)
+- Tailwind CSS
+- Modern reusable, accessible UI primitives
+
+Backend & Event Sync:
+- Next.js server-side runtime & Route Handlers
+- Node.js
+- Secure API routes & Shopify Webhook handlers (`revalidateTag` / `revalidatePath`)
+
+Commerce & Editorial CMS:
+- Shopify Storefront API (GraphQL)
+- Shopify Checkout
+- Shopify Admin remains the primary commerce management system
+- Shopify Metaobjects for bilingual editorial homepage sections, banners, lookbooks, and store policies
+- Shopify Markets for multi-country currency and tax localization
+
+Additional application services:
+- Firebase Authentication when required (mapped cleanly to Shopify Customer IDs)
+- Firestore for supplementary application data when required (wishlists, moderation queue, audit logs)
+- Firebase Storage only where appropriate (customer review photos)
+
+Infrastructure:
+- GitHub
+- Vercel (or Google Cloud Run)
+
+Critical rules:
+- Do not replace Shopify with a simulated commerce database.
+- Shopify must remain the source of truth for products, variants, inventory, prices, carts, checkout, and orders.
+- Use Firebase only for supplementary features not already handled natively by Shopify.
+
+---
+
+5. VISUAL DESIGN SYSTEM & INTERIOR UI ART DIRECTION
+
+Create a complete, consistent design system AND craft the interior visual look of the application from the inside out so every screen feels like a finished luxury flagship.
+
+Color palette:
+- Primary (Obsidian Charcoal): `#191919`
+- Secondary (Warm Alabaster): `#F4F0E8`
+- Champagne Accent: `#B7A48A`
+- Warm Sand Surface: `#E5DED2`
+- Pure White: `#FFFFFF`
+- Muted Text: `#77736D`
+- Hairline Borders: `#E8E4DE`
+
+Typography:
+- Arabic: `IBM Plex Sans Arabic` (with refined line-height `1.65` and balanced weights `300, 400, 500, 600`)
+- English: `Inter` (with editorial tracking for uppercase labels and clean tabular numbers `tabular-nums` for prices/SKUs)
+
+Interior Visual Architecture & Screen Design Direction:
+You must actively design the visual appearance of the app's interior screens and components:
+1. Spatial Rhythm & Grid: 8px spacing scale (`8, 16, 24, 32, 48, 64, 96px`), generous negative space, crisp `1px solid #E8E4DE` structural hairlines, and controlled border radius (`4px` to `8px`).
+2. Editorial Product Cards: 3:4 portrait framing on `#F4F0E8` / `#FFFFFF` surfaces, subtle secondary-image crossfade on hover/touch, discreet variant color swatches, clean price & discount badges, and instant one-tap wishlist heart.
+3. Bespoke SVG Iconography & Visual Assets: Custom uniform `1.25px`-stroke vector icons (bag, search, account, compass/orbit, arrows, filters), refined editorial lookbook frames, and curated high-fashion/luxury object visual placeholders with easy Shopify CDN replacement.
+4. Tactile Drawers & Glass Navigation: Translucent frosted header (`backdrop-blur-md`) that adapts smoothly on scroll, slide-over luxury cart drawer, and thumb-friendly mobile bottom sheets.
+
+Strictly avoid:
+- Generic AI-generated dashboard aesthetics
+- Excessive gradients or neon colors
+- Heavy drop shadows or oversized pill/rounded corners
+- Cluttered layouts, noisy popups, or oversized decorative icons
+- Template-like generic blocks
+
+---
+
+6. INTERNATIONALIZATION & REGIONAL LOCALIZATION
+
+Support two complete, native-feeling languages:
+1. Arabic (`ar` — Full RTL layout)
+2. English (`en` — Full LTR layout)
+
+Requirements:
+- All interface text, empty states, validation messages, and micro-copy translated via a centralized translation architecture (zero hardcoded UI strings).
+- True directional mirroring (`dir="rtl"` / `dir="ltr"`), logical CSS properties (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`), directional icon flipping (chevrons, arrows, back buttons, drawers), and RTL-aware carousels.
+- Language-specific typography pairing (`IBM Plex Sans Arabic` for Arabic, `Inter` for English).
+- Persistent language preference (cookie + URL/state sync).
+- Locale-aware date, number, and currency formatting powered by **Shopify Markets** (supporting SAR, AED, KWD, QAR, USD, EUR with automatic or user-selectable currency switching).
+
+---
+
+7. APPLICATION PAGES
+
+Build all 25 responsive public store pages:
+1. Homepage (`/`)
+2. Shop / All Products (`/shop`)
+3. Product Categories (`/categories`)
+4. Category Details (`/categories/[slug]`)
+5. Product Details (`/products/[slug]`)
+6. Search Results (`/search`)
+7. Shopping Cart (`/cart`)
+8. Checkout Redirect (`/checkout`)
+9. Customer Login (`/account/login`)
+10. Customer Registration (`/account/register`)
+11. Forgot Password (`/account/forgot-password`)
+12. Customer Account Dashboard (`/account`)
+13. Order History (`/account/orders`)
+14. Order Details (`/account/orders/[id]`)
+15. Order Tracking (`/track-order`)
+16. Wishlist (`/wishlist`)
+17. Customer Reviews (`/reviews`)
+18. About Us (`/about`)
+19. Contact Us (`/contact`)
+20. FAQ (`/faq`)
+21. Shipping Policy (`/policies/shipping`)
+22. Returns and Refunds Policy (`/policies/returns`)
+23. Privacy Policy (`/policies/privacy`)
+24. Terms and Conditions (`/policies/terms`)
+25. Custom Luxury 404 Page (`/not-found`)
+
+---
+
+8. HOMEPAGE
+
+Create an editorial, fast-loading luxury homepage managed dynamically via **Shopify Metaobjects** (with clean fallback defaults):
+1. Minimalist Announcement Bar (rotating subtle messages: complimentary shipping threshold, new collection drop, concierge support).
+2. Elegant Responsive Header (Brand Logo & Monogram, Primary Nav, `Cmd+K` Search Trigger, Currency/Language Switcher, Account, Wishlist badge, Cart Drawer trigger).
+3. Full-Bleed / Split Editorial Hero Section with high-impact photography, refined typography, and clear CTA.
+4. Featured Collections (curated editorial grid).
+5. New Arrivals (horizontal tactile carousel / grid).
+6. Best Sellers.
+7. Curated Products ("Editor's Selection").
+8. Full-Width Promotional Editorial Banner.
+9. Brand Storytelling Section ("The Art of Refined Living" — craftsmanship & philosophy).
+10. Featured Categories Visual Index.
+11. Minimalist Newsletter Subscription (with instant validation & confirmation state).
+12. Luxury Footer (Monogram stamp, navigation columns, regional selector, legal links, social & WhatsApp Concierge link).
+
+---
+
+9. PRODUCT CATALOG
+
+Implement a complete Shopify-backed product catalog supporting:
+- Product ID, Handle/Slug
+- Bilingual Title (`Arabic title` & `English title` via Shopify localization/metafields)
+- Bilingual Description & Specifications
+- SKU, Barcode
+- Multiple high-resolution images & Product Video (when available)
+- Category / Collection, Brand / Vendor
+- Price, Compare-at price, automatic Discount percentage badge
+- Real Shopify Product Variants (each with unique Variant GID, SKU, price, availability, and live inventory count)
+- Dynamic Options (Color swatches, Size pills, Material — render ONLY options that actually exist on the product; never assume every product has sizes or colors)
+- Tags, SEO metadata, Related products, and Verified customer reviews
+
+---
+
+10. PRODUCT DETAIL PAGE (PDP)
+
+Build an exceptional, conversion-refined product detail experience:
+- High-resolution editorial image gallery with vertical/horizontal thumbnail rail, smooth pinch/hover zoom, and full-screen lightbox.
+- Smooth shared-element / View Transition entry from product cards.
+- Brand label, bilingual Title, Price, Compare-at Price, and Discount indicator.
+- Intelligent Variant Selection (color swatches with visual names, size selector with interactive Size Guide drawer, automatic disabling/strikethrough of unavailable combinations).
+- Real-time stock indicator (e.g., "In Stock", "Only 2 left", "Sold Out").
+- Tactile Quantity Selector + Instant Optimistic "Add to Cart" button + "Save to Wishlist" toggle + "Ask Concierge on WhatsApp" quick link.
+- Clean expandable accordions for Description, Craftsmanship & Specifications, Shipping & Delivery, and Returns.
+- Verified Customer Reviews section (rating breakdown + verified buyer badge).
+- Related Products & Recently Viewed Products (persisted locally).
+- Mobile Sticky Bottom Purchase Bar (appears smoothly when main CTA scrolls out of view).
+
+---
+
+11. UNIFIED COMMAND PALETTE (`Cmd+K`), SEARCH & FILTERING
+
+Elevate navigation and discovery with a Spotlight-style control layer:
+- **Global Command Palette (`Cmd+K` / `Ctrl+K` / `/` shortcut & header trigger)**:
+  - Instant predictive bilingual search (Arabic & English) by product name, category, tag, or SKU.
+  - Quick navigation jumps ("Go to New Arrivals", "Track My Order", "Switch to Arabic / English", "Open Madar Intelligence").
+  - Recent searches & trending queries.
+- **Advanced Filtering & Sorting (URL-synced query params)**:
+  - Filters: Price range slider, Categories, Brands, Colors, Sizes, Availability (In Stock only), and On Discount.
+  - Sorting: Featured, Newest, Best Selling, Price: Low to High, Price: High to Low.
+  - Complete loading skeletons, refined empty states with one-click filter reset, and error states.
+
+---
+
+12. SHOPPING CART & OPTIMISTIC UI
+
+Implement a zero-latency Shopify Storefront Cart (`cartCreate`, `cartLinesAdd`, `cartLinesUpdate`, `cartLinesRemove`, `cartDiscountCodesUpdate`):
+- **Optimistic UI**: Adding items, changing quantities, removing items, or switching variants updates the UI instantaneously via React `useOptimistic` while syncing with Shopify in the background (with graceful rollback and toast feedback if stock limits are exceeded).
+- Refined Slide-Over Cart Drawer + Dedicated `/cart` Page.
+- Free shipping progress bar (driven by configured Shopify shipping threshold).
+- Product thumbnails, selected variant attributes, unit & line totals, valid discount code input, and estimated shipping notes.
+- Cart ID persisted securely in HTTP-only cookie / storage and synchronized across sessions.
+- Strict server-authoritative pricing (never trust client-calculated totals).
+
+---
+
+13. CHECKOUT, PAYMENTS & LUXURY CONCIERGE
+
+- Secure redirect to authoritative **Shopify Checkout** (`checkoutUrl`).
+- Support all configured Shopify payment methods (Apple Pay, Mada, Visa/Mastercard, Tabby/Tamara if enabled in Shopify, etc.).
+- Never simulate payments or store card details.
+- Handle Checkout Creation, Checkout Redirect, Order Confirmation return state, Cancellation recovery, and Webhook-verified Order Status.
+- **WhatsApp Luxury Concierge Integration**: Configurable floating/contextual concierge action allowing VIP shoppers to inquire directly about a specific product/variant with pre-filled bilingual context.
+
+---
+
+14. CUSTOMER ACCOUNT
+
+Implement seamless customer identity and self-service:
+- Registration, Login, Logout, Password Recovery.
+- Customer Profile editing & Saved Shipping Addresses management.
+- Order History, Detailed Order View, Live Order Tracking, Saved Wishlist, and Submitted Reviews.
+- Unified identity mapping between Shopify Customer Account API and Firebase Authentication (preventing duplicate profiles and protecting all private customer data).
+
+---
+
+15. ORDER MANAGEMENT
+
+Display authoritative Shopify order data:
+- Order number, date, line items, thumbnails, quantities, selected variants, itemized prices, discounts, shipping cost, taxes, and final total.
+- Payment status & Fulfillment status with tracking number and carrier link.
+- Supported statuses mapped strictly from real order state: Pending, Confirmed, Processing, Shipped, Delivered, Cancelled, Refunded.
+
+---
+
+16. WISHLIST AND REVIEWS
+
+Wishlist:
+- Instant optimistic heart toggle on cards and PDP.
+- Persisted locally for guests and synchronized automatically to Firestore/Customer profile upon login, flagging out-of-stock saved items gracefully.
+
+Reviews:
+- 1–5 star rating, written review, optional customer photo upload (Firebase Storage), and Verified Purchase badge cross-checked against real Shopify order history.
+- Moderation workflow, duplicate-submission prevention, and accurate aggregate rating calculation.
+
+---
+
+17. STREAMLINED ADMINISTRATION & COMMAND COCKPIT
+
+Create a protected, ultra-responsive administrative workspace (`/admin`) designed as a **Modern Luxury Command Cockpit** rather than a bloated legacy table maze:
+- **Admin Spotlight Command Bar (`Cmd+K`)**: Jump to any section, search orders/customers/products, toggle maintenance/announcement banners, or issue natural-language commands to *Madar Intelligence* from desktop or mobile.
+- **Unified Shopify Sync Architecture**: Manage editorial content (Homepage Metaobjects, Banners, Reviews moderation, Staff RBAC, Store Settings, Audit Logs) directly inside `/admin`, while commerce operations (Products, Categories, Inventory, Orders, Customers, Discounts, Shipping, Payments) read/sync live with Shopify Admin with one-click deep links to Shopify Admin for heavy bulk edits—zero conflicting duplicate databases.
+- **All 17 Administrative Sections Supported**:
+  1. Overview (Executive KPI Cockpit)
+  2. Products
+  3. Categories
+  4. Inventory
+  5. Orders
+  6. Customers
+  7. Discounts
+  8. Reviews Moderation
+  9. Shipping Configuration
+  10. Payment Configuration Status
+  11. Homepage Editorial Content
+  12. Banners & Announcements
+  13. Analytics
+  14. Reports & Exports
+  15. Staff & Permissions
+  16. Store Settings
+  17. Audit Logs
+- Real metrics only (Total sales, Daily/Monthly sales, Order count, AOV, New customers, Best sellers, Low-stock alerts, Revenue trends). Clearly distinguish unavailable metrics from zero values.
+
+---
+
+18. ADMIN SECURITY AND ROLES
+
+Enforce strict server-side Role-Based Access Control (RBAC):
+- **Super Admin**: Full administrative access.
+- **Store Manager**: Store operations & editorial content.
+- **Product Manager**: Products, categories, and inventory.
+- **Order Manager**: Order operations and fulfillment tracking.
+- **Customer Support**: Customer assistance and review moderation.
+- **Analyst**: Read-only analytics and reports.
+
+Requirements:
+- Middleware + Server Action / API Route permission verification on every request (never rely on hiding UI buttons).
+- Secure HTTP-only sessions, strict input validation (Zod), rate limiting, and immutable Audit Logs for sensitive admin actions.
+
+---
+
+19. SHIPPING AND DELIVERY
+
+- Dynamic shipping zones, delivery methods, shipping rates, estimated delivery windows, and free-shipping thresholds pulled from configured Shopify shipping profiles/settings (never hardcoded).
+- Self-service Order Tracking page (`/track-order`) combining order number + email/phone verification with real fulfillment tracking updates.
+
+---
+
+20. AI SHOPPING & OPERATIONS ASSISTANT — MADAR INTELLIGENCE
+
+Build a modular, toggleable AI luxury concierge & copilot named **MADAR INTELLIGENCE** powered by server-side **Google Gemini API**:
+- **Bilingual Fluency**: Understands and responds naturally in refined Arabic and English.
+- **Customer Concierge Mode**:
+  - Natural-language catalog discovery ("Show me minimalist sand-colored pieces under 800 SAR").
+  - Side-by-side product comparisons, styling advice, size/fit guidance (grounded strictly in actual product metafields/size charts), and authenticated order status assistance.
+- **Admin Copilot Mode** (for authenticated staff):
+  - Summarize daily store performance, highlight low-stock SKUs, draft bilingual product descriptions or announcement bar copy, and trigger quick admin navigation.
+- **Strict Grounding**: Retrieves live data exclusively from real Shopify Storefront/Admin APIs—never fabricates prices, stock, specs, or order statuses. Cleanly toggleable via environment/store setting without affecting core store stability.
+
+---
+
+21. MOBILE-FIRST EXPERIENCE & FLUID MICRO-INTERACTIONS
+
+Mobile usability is a primary pillar, engineered for effortless one-handed control:
+- **Thumb-Zone Gesture Drawers (Swipeable Bottom Sheets)**: Replace cramped mobile dropdowns with smooth, touch-draggable bottom sheets for catalog filters, sort options, variant/size selection, and quick cart preview.
+- **Refined Mobile Navigation**: Clean top bar + optional discreet floating/bottom quick-access bar on mobile (`Home`, `Shop`, `Search Cmd+K`, `Wishlist`, `Bag`) with safe-area-inset support.
+- **Fluid Micro-Interactions**: Subtle, hardware-accelerated transitions (`transform`, `opacity`), tactile button press feedback, skeleton shimmer loaders in `#E5DED2`, and zero horizontal overflow across `320px` small phones, tablets, laptops, and `4K` displays.
+- **Installable PWA**: Complete `manifest.json` featuring the custom AL-MADAR app icon, theme color `#191919`, background color `#F4F0E8`, and offline fallback support.
+
+---
+
+22. PERFORMANCE, EVENT-DRIVEN WEBHOOKS & SEO
+
+- **Event-Driven Cache Revalidation**: Secure `/api/webhooks/shopify` endpoint verifying HMAC signatures (`X-Shopify-Hmac-Sha256`) for `products/update`, `products/delete`, `inventory_levels/update`, and `collections/update` to trigger instant Next.js `revalidateTag` / `revalidatePath` updates—ensuring real-time stock accuracy with edge-cached speed.
+- **Core Web Vitals Targets**: `LCP < 2.5s`, `INP < 100ms`, `CLS < 0.05`.
+- Next.js `<Image>` optimization (AVIF/WebP), priority hero loading, dynamic code splitting (isolating `/admin` and `Madar Intelligence` bundles from initial storefront load).
+- Complete SEO suite: Dynamic bilingual `generateMetadata`, Open Graph & Twitter cards, dynamic `sitemap.xml`, `robots.txt`, canonical/hreflang (`ar`/`en`) tags, and JSON-LD structured data (`Organization`, `Product`, `Offer`, `BreadcrumbList`).
+
+---
+
+23. SECURITY
+
+- Zero private keys or Shopify Admin tokens in client bundles (`NEXT_PUBLIC_*` restricted strictly to non-sensitive public storefront tokens/config).
+- Startup environment variable validation.
+- HMAC verification on all Shopify webhooks.
+- Zod schema validation and sanitization on all API routes and Server Actions.
+- Rate limiting on auth, search, reviews, and Gemini AI endpoints.
+- Protection against IDOR, XSS, and CSRF.
+
+---
+
+24. ERROR HANDLING
+
+Every major page and mutation must gracefully implement:
+- Refined Loading State (branded skeleton or subtle orbital loader)
+- Helpful Empty State (editorial typography + clear next action)
+- Graceful Error State (calm, user-friendly bilingual message + Retry button; never expose stack traces or raw API errors to users)
+- Immediate Success Feedback (subtle non-intrusive toast notification)
+- Structured server-side error logging.
+
+---
+
+25. TESTING AND QUALITY ASSURANCE
+
+Verify and test every critical flow before declaring completion:
+1. Custom SVG Logo, Monogram, and PWA App Icon rendering across light/dark headers and mobile viewports.
+2. Homepage editorial sections & Metaobject fallback rendering.
+3. Product catalog, category pages, and dynamic variant rendering.
+4. Optimistic Cart operations (add, quantity update, remove, discount code, inventory cap rollback).
+5. Live Shopify Checkout redirect.
+6. Customer authentication, account dashboard, order history, and wishlist sync.
+7. Global `Cmd+K` Command Palette, bilingual search, URL filters, and sorting.
+8. Seamless Arabic (RTL) and English (LTR) switching with zero layout breakage.
+9. Mobile thumb-zone bottom sheets and responsive breakpoints (`360px` to `1440px+`).
+10. Admin RBAC enforcement (verifying unauthorized roles are blocked server-side).
+11. Shopify Webhook HMAC verification and cache revalidation.
+12. `Madar Intelligence` grounded responses and graceful fallback when API key is unset.
+13. Strict TypeScript check (`tsc --noEmit`) and clean production build (`next build`).
+
+---
+
+26. DEVELOPMENT RULES
+
+1. Inspect the existing codebase before modifying anything.
+2. Preserve working code, routes, and existing integrations.
+3. Build clean, modular, reusable components with strict TypeScript interfaces.
+4. Maintain consistent design tokens (`#191919`, `#F4F0E8`, `#B7A48A`, `#E5DED2`, `#FFFFFF`, `#77736D`, `#E8E4DE`).
+5. Keep frontend presentation and backend/Shopify data layers cleanly separated.
+6. Avoid unnecessary third-party dependencies.
+7. Never fabricate backend functionality or simulate fake production responses.
+8. Never hardcode API secrets.
+9. Validate every input and API response.
+10. Maintain WCAG AA accessibility, keyboard navigation, and proper ARIA labels in both Arabic and English.
+11. If an optional external credential (e.g., Gemini API key or Firebase config) is missing in the environment, implement the complete typed integration cleanly and surface a clear configuration notice in `/admin` rather than crashing.
+
+---
+
+27. EXECUTION STRATEGY
+
+Execute in disciplined, verifiable phases—never dump unverified code in one uncontrolled pass:
+
+- **PHASE 1 — REPOSITORY AUDIT & ARCHITECTURE ASSESSMENT**: Inspect the existing codebase/structure, dependencies, Shopify integration, and environment variables; output a concise technical report.
+- **PHASE 2 — BRAND IDENTITY (LOGO/ICONS) & INTERIOR DESIGN SYSTEM**: Build the custom SVG Logo, Monogram, PWA App Icons, Tailwind design tokens, bilingual typography (`IBM Plex Sans Arabic` + `Inter`), RTL/LTR provider, custom SVG icon set, and core UI primitives (buttons, cards, drawers, thumb-zone bottom sheets).
+- **PHASE 3 — STOREFRONT & DISCOVERY**: Implement the editorial Homepage, Shop, Categories, Product Detail Page, `Cmd+K` Command Palette, Search, and URL-synced Filters.
+- **PHASE 4 — OPTIMISTIC SHOPPING EXPERIENCE & ACCOUNTS**: Implement the Optimistic Cart Drawer/Page, Shopify Checkout redirect, Wishlist, Customer Authentication, and Account/Order pages.
+- **PHASE 5 — SHOPIFY LIVE DATA, METAOBJECTS & WEBHOOKS**: Wire live Shopify Storefront/Admin GraphQL queries, variant inventory validation, Shopify Markets currency formatting, and HMAC-verified Webhooks.
+- **PHASE 6 — STREAMLINED ADMIN COMMAND COCKPIT & RBAC**: Build the `/admin` Command Cockpit, `Cmd+K` admin launcher, editorial content/review managers, and server-side RBAC.
+- **PHASE 7 — MADAR INTELLIGENCE & CONCIERGE**: Integrate server-side Gemini AI assistant (customer stylist + admin copilot) and WhatsApp Luxury Concierge.
+- **PHASE 8 — QA, CORE WEB VITALS & BUILD VERIFICATION**: Run TypeScript checks, test RTL/LTR and mobile layouts, verify security/webhooks, and resolve all warnings/errors.
+- **PHASE 9 — DEPLOYMENT READINESS**: Finalize production environment checklist, `sitemap.xml`, `robots.txt`, and Vercel deployment configuration.
+
+After every phase:
+- Summarize completed work clearly.
+- List remaining work.
+- Run relevant checks/tests and fix any errors before advancing.
+
+---
+
+28. FINAL ACCEPTANCE CRITERIA
+
+AL-MADAR (المدار) is complete only when it demonstrates:
+- Bespoke luxury visual identity including custom SVG Logo, Monogram, App Icons, and art-directed interior screens.
+- Complete, native-feeling Arabic (RTL) and English (LTR) interfaces with zero layout defects.
+- Effortless, modern controls (`Cmd+K` Command Palette, Optimistic UI, mobile thumb-zone bottom sheets, fluid transitions).
+- Authentic Shopify integration (real products, variants, live inventory, cart, checkout, orders, webhooks).
+- Protected, streamlined Admin Command Cockpit with strict server-side RBAC.
+- Grounded `Madar Intelligence` AI assistant.
+- Fast Core Web Vitals, full SEO metadata, zero exposed secrets, and a clean, error-free production build.
+
+Begin now with Phase 1 (Repository Audit & Technical Assessment), then proceed systematically phase by phase.
