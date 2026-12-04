@@ -45,6 +45,19 @@ jobs:
           npx cap sync android
           test -f android/app/src/main/assets/public/index.html
 
+      - name: Pin Compatible AndroidX Versions for AGP 8.7.2
+        run: |
+          cat << 'EOF' >> android/app/build.gradle
+
+          configurations.all {
+              resolutionStrategy {
+                  force 'androidx.browser:browser:1.8.0'
+                  force 'androidx.core:core:1.15.0'
+                  force 'androidx.core:core-ktx:1.15.0'
+              }
+          }
+          EOF
+
       - name: Apply AL-MADAR Adaptive Icons (#191919 / #B7A48A) & Splash Screen
         run: |
           mkdir -p android/app/src/main/res/mipmap-xxxhdpi \
