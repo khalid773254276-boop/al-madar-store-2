@@ -51,7 +51,7 @@ jobs:
           sed -i 's/targetSdkVersion = 35/targetSdkVersion = 36/g' android/variables.gradle
           echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
 
-      - name: Pin Compatible AndroidX Versions for AGP 8.7.2
+      - name: Pin Compatible AndroidX and Kotlin Versions
         run: |
           cat << 'EOF' >> android/app/build.gradle
 
@@ -60,6 +60,9 @@ jobs:
                   force 'androidx.browser:browser:1.8.0'
                   force 'androidx.core:core:1.15.0'
                   force 'androidx.core:core-ktx:1.15.0'
+                  force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+                  force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+                  force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
               }
           }
           EOF
